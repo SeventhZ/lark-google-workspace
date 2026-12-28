@@ -10,23 +10,31 @@
 <body><main>
   <header><span class="brand" aria-hidden="true">↗</span><div><h1>Google 文件助手</h1><p>从 Lark 到你的 Google Workspace</p></div></header>
   <section class="account-card"><div class="row"><div><span class="eyebrow">GOOGLE DRIVE</span><strong id="account">尚未连接</strong></div><button id="connect">连接 Google</button></div><p>保存位置：我的云端硬盘 / LARK。<br><a id="folder-link" hidden target="_blank" rel="noopener noreferrer">打开 LARK 文件夹 ↗</a></p><button id="disconnect" hidden>退出登录</button></section>
-  <section class="account-card"><span class="eyebrow">WAREHOUSE 自动上传</span><p id="background-status">连接 Google 后可查看后台状态。</p><p>每分钟检查 Document 新附件，默认转换并存入 LARK。助手关闭也可运行。首次启用跳过已有附件。</p><button id="background-enable" disabled>启用后台上传</button> <button id="background-disable" hidden>暂停后台上传</button> <button id="background-retry" hidden>重试失败文件</button></section>
+  <section class="account-card"><span class="eyebrow">WAREHOUSE 自动上传 · 仅归档</span><p id="background-status">连接 Google 后可查看后台状态。</p><p>每分钟检查 Document 新附件，默认转换并存入 LARK。助手关闭也可运行。首次启用跳过已有附件。</p><button id="background-enable" disabled>启用后台上传</button> <button id="background-disable" hidden>暂停后台上传</button> <button id="background-retry" hidden>重试失败文件</button></section>
   <section class="context"><span class="dot"></span><div><span class="eyebrow">关联到当前记录</span><strong id="record">正在连接 Lark…</strong></div><button id="refresh" class="icon" aria-label="刷新当前记录">↻</button></section>
   <section id="dispatch-panel" class="account-card" hidden style="margin-bottom:16px">
-    <span class="eyebrow">CONTAINER · 仅测试副本</span>
+    <span class="eyebrow">CONTAINER · JOB SYNC</span>
     <strong>智能分货管理</strong>
+    <label for="dispatch-mode" class="label">上传后怎么处理</label>
+    <select id="dispatch-mode">
+      <option value="auto">自动识别装箱单并生成分货表</option>
+      <option value="choose">指定为装箱单（只选一份）</option>
+      <option value="archive">仅归档，不生成分货表</option>
+    </select>
+    <p>装箱单放在 Packing List，其他文件放在 Document。上传时自动核对柜号和表头。分货表链接追加到原记录，Job 每 5 分钟同步，库存不变。</p>
+    <details><summary>手动核对和测试副本</summary>
     <p id="dispatch-message" aria-live="polite"></p>
     <select id="dispatch-files" hidden aria-label="分货表"></select>
     <div id="dispatch-rows"></div>
     <button id="dispatch-preview">匹配已有 Job</button>
     <button id="vision-preview">识别 PDF / 图片</button>
     <select id="vision-files" aria-label="装箱单原件" hidden></select>
-    <button id="vision-save" hidden>生成私人分货表</button>
+    <button id="vision-save" hidden>生成私人测试表</button>
     <button id="vision-verify" hidden>复核分货表</button>
     <p style="font-size:12px">图片识别读取本柜 Document / Packing List、现场照片和关联 Job，仅在 DAJIN VPS 处理。确认预览后生成私人表格。</p>
     <button id="dispatch-copy" hidden>生成私人测试副本</button>
     <button id="dispatch-check" hidden>核对最近副本</button>
-    <a id="dispatch-open" target="_blank" rel="noopener noreferrer" hidden>打开测试副本 ↗</a>
+    <a id="dispatch-open" target="_blank" rel="noopener noreferrer" hidden>打开测试副本 ↗</a></details>
   </section>
   <div class="tabs" role="tablist" aria-label="文件来源"><button id="tab-attachment" role="tab" aria-selected="true" aria-controls="attachments">记录附件</button><button id="tab-local" role="tab" aria-selected="false" aria-controls="locals">电脑文件</button></div>
   <section id="attachments" role="tabpanel" aria-labelledby="tab-attachment"><label class="label" for="field">附件字段</label><select id="field"><option>请先选择一条记录</option></select><div id="file-list" class="file-list"><p class="empty">点击表格中的一条记录，即可选择附件。</p></div></section>
@@ -36,4 +44,4 @@
   <button id="upload" class="primary" disabled>上传到 Google Drive</button>
   <div id="status" role="status" aria-live="polite"></div><div id="results"></div>
   <footer>仅访问通过本助手使用的 Google 文件。<br>自动恢复登录；可随时退出。</footer>
-</main><script type="module" src="https://vps-3be45366.vps.ovh.ca/google-helper/app-c785034cfcaf.js"></script></body></html>
+</main><script type="module" src="https://vps-3be45366.vps.ovh.ca/google-helper/app-125457feab9e.js"></script></body></html>
